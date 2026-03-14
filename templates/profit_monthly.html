@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monthly Profit</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<h2>Monthly Profit Report</h2>
+
+<canvas id="profitChart" width="600" height="300"></canvas>
+
+<script>
+
+var months = {{ months | safe }};
+var profits = {{ profits | safe }};
+
+var ctx = document.getElementById('profitChart').getContext('2d');
+
+new Chart(ctx, {
+
+    type: 'line',
+
+    data: {
+        labels: months,
+
+        datasets: [{
+            label: 'Monthly Profit',
+            data: profits,
+
+            borderColor: 'blue',
+            backgroundColor: 'lightblue',
+
+            fill: false,
+            tension: 0.3
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+
+});
+
+</script>
+
+</body>
+</html>
