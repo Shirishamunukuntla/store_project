@@ -1,10 +1,6 @@
-import mysql.connector
+import sqlite3
 
 def get_db_connection():
-    conn = mysql.connector.connect(
-        host="localhost",
-        user="root",
-        password="Shirisha@5456",
-        database="store_management"
-    )
+    conn = sqlite3.connect("store.db")
+    conn.row_factory = sqlite3.Row
     return conn

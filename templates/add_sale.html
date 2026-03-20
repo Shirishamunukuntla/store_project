@@ -1,19 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Sale</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
 <h2>Add Sale</h2>
 
 <form method="POST">
 
-Customer ID
-<input type="number" name="customer_id"><br><br>
+    <!-- Customer Name -->
+    <label>Customer Name:</label>
+    <input type="text" name="name" placeholder="Enter customer name" required>
 
-Product ID
-<input type="number" name="product_id"><br><br>
+    <!-- Product Dropdown -->
+    <label>Product:</label>
+    <select name="product_name" id="product" onchange="setPrice()" required>
+        <option value="">Select Product</option>
 
-Quantity
-<input type="number" name="quantity"><br><br>
+        {% for p in products %}
+            <option value="{{ p[0] }}" data-price="{{ p[1] }}">
+                {{ p[0] }}
+            </option>
+        {% endfor %}
+    </select>
 
-Date
-<input type="date" name="date"><br><br>
+    <!-- Price -->
+    <label>Price:</label>
+    <input type="text" id="price" readonly>
 
-<button type="submit">Save Sale</button>
+    <!-- Quantity -->
+    <label>Quantity:</label>
+    <input type="number" id="qty" name="quantity" min="1" onchange="calcTotal()" required>
+
+    <!-- Total -->
+    <label>Total:</label>
+    <input type="text" id="total" readonly>
+
+    <!-- Date -->
+    <label>Date:</label>
+    <input type="date" name="date" required>
+
+    <button type="submit">Add Sale</button>
 
 </form>
+
+<!-- JavaScript -->
+<script>
+function setPrice() {
+    let product = document.getElementById("product");   // get dropdown
+
+    let selected = product.options[product.selectedIndex];  // ✅ THIS LINE IS MISSING
+
+    let price = selected.getAttribute("data-price"); // get price
+
+    document.getElementById("price").value = price;    // show price
+}
+function calcTotal() {
+    let price = document.getElementById("price").value;
+    let qty = document.getElementById("qty").value;
+
+    if(price && qty){
+        document.getElementById("total").value = price * qty;
+    }
+}
+</script>
+
+</body>
+</html>

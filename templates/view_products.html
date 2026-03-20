@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Products</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .btn {
+            padding: 5px 10px;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .edit {
+            background: green;
+        }
+
+        .delete {
+            background: red;
+        }
+
+        .back {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            text-align: center;
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<h2>📦 Available Products</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Product Name</th>
+        <th>Price</th>
+        <th>Cost Price</th>
+
+        {% if session.get('admin') %}
+        <th>Actions</th>
+        {% endif %}
+    </tr>
+
+    {% for p in products %}
+    <tr>
+        <td>{{ p[0] }}</td>
+        <td>{{ p[1] }}</td>
+        <td>{{ p[2] }}</td>
+        <td>{{ p[3] }}</td>
+
+        {% if session.get('admin') %}
+        <td>
+            <a href="/edit_product/{{ p[0] }}" class="btn edit">Edit</a>
+            <a href="/delete_product/{{ p[0] }}" class="btn delete"
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard" class="back">⬅ Back to Dashboard</a>
+
+</body>
+</html>
