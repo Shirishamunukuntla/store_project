@@ -1,3 +1,7 @@
+import os
+
+if not os.path.exists("store.db"):
+    from init_db import *
 from flask import Flask, render_template, request, redirect, session
 from db import get_db_connection
 
@@ -120,7 +124,7 @@ def add_product():
         cursor = conn.cursor()
 
         cursor.execute(
-            "INSERT INTO products (product_name, price, cost_price) VALUES (%s,%s,%s)",
+            "INSERT INTO products (product_name, price, cost_price) VALUES (?,?,?)",
             (product_name, price, cost_price)
         )
 
@@ -144,11 +148,11 @@ def profit_monthly():
     cursor = conn.cursor()
 
     query = """
-    SELECT MONTH(s.sale_date),
+    SELECT strftime('%m',s.sale_date) as month,
            SUM((p.price - p.cost_price) * s.quantity)
     FROM sales s
     JOIN products p ON s.product_id = p.product_id
-    GROUP BY MONTH(s.sale_date)
+    GROUP BY MONTH
     """
 
     cursor.execute(query)
