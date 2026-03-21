@@ -33,11 +33,12 @@ CREATE TABLE IF NOT EXISTS sales (
 """)
 
 # ✅ Always insert default products
-cursor.execute("DELETE FROM products")
-
-cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Laptop', 55000, 50000)")
-cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Mouse', 500, 300)")
-cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Keyboard', 1500, 1000)")
+cursor.execute("SELECT COUNT(*) FROM products")
+count = cursor.fetchone()[0]
+if count == 0:
+ cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Laptop', 55000, 50000)")
+ cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Mouse', 500, 300)")
+ cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Keyboard', 1500, 1000)")
 
 conn.commit()
 conn.close()
