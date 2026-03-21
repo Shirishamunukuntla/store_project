@@ -1,9 +1,9 @@
-from db import get_db_connection
+import sqlite3
 
-conn = get_db_connection()
+conn = sqlite3.connect("store.db")
 cursor = conn.cursor()
 
-# Customers Table
+# Create tables
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS customers (
     customer_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -11,7 +11,6 @@ CREATE TABLE IF NOT EXISTS customers (
 )
 """)
 
-# Products Table
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS products (
     product_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,20 +20,22 @@ CREATE TABLE IF NOT EXISTS products (
 )
 """)
 
-# Sales Table
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS sales (
     sale_id INTEGER PRIMARY KEY AUTOINCREMENT,
     customer_id INTEGER,
     product_id INTEGER,
     quantity INTEGER,
-    sale_date TEXT,
-    FOREIGN KEY(customer_id) REFERENCES customers(customer_id),
-    FOREIGN KEY(product_id) REFERENCES products(product_id)
+    sale_date TEXT
 )
 """)
 
+# ✅ Insert default products (IMPORTANT)
+cursor.execute("DELETE FROM products")
+
+cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Laptop', 55000, 50000)")
+cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Mouse', 500, 300)")
+cursor.execute("INSERT INTO products (product_name, price, cost_price) VALUES ('Keyboard', 1500, 1000)")
+
 conn.commit()
 conn.close()
-
-print("Database created successfully!")

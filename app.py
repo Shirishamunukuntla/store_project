@@ -1,7 +1,4 @@
-import os
-
-if not os.path.exists("store.db"):
-    from init_db import *
+import init_db
 from flask import Flask, render_template, request, redirect, session
 from db import get_db_connection
 
@@ -152,7 +149,7 @@ def profit_monthly():
            SUM((p.price - p.cost_price) * s.quantity)
     FROM sales s
     JOIN products p ON s.product_id = p.product_id
-    GROUP BY MONTH
+    GROUP BY strftime('%m',s.sale_date)
     """
 
     cursor.execute(query)
